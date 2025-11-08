@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🕸️ Website Link Structure Analyzer</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f2f6; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .header { text-align: center; color: #1f77b4; margin-bottom: 30px; }
+        .input-section { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .results { margin-top: 20px; }
+        .metric { display: inline-block; margin: 10px; padding: 15px; background: #e3f2fd; border-radius: 8px; text-align: center; }
+        .error { color: red; background: #ffebee; padding: 10px; border-radius: 5px; }
+        .success { color: green; background: #e8f5e8; padding: 10px; border-radius: 5px; }
+        button { background: #1f77b4; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #1565c0; }
+        input { padding: 8px; width: 300px; border: 1px solid #ddd; border-radius: 4px; }
+        #network { width: 100%; height: 500px; border: 1px solid #ddd; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🕸️ Website Link Structure Analyzer</h1>
+            <p>Analyze website link structures using data science and network analysis</p>
+        </div>
+        
+        <div class="input-section">
+            <h3>Configuration</h3>
+            <input type="url" id="urlInput" placeholder="Enter website URL" value="https://httpbin.org">
+            <input type="number" id="maxPages" value="10" min="1" max="50" style="width: 80px;">
+            <button onclick="analyzeWebsite()">🚀 Start Analysis</button>
+        </div>
+        
+        <div id="status"></div>
+        <div id="results" class="results" style="display: none;">
+            <div id="metrics"></div>
+            <div id="network"></div>
+            <div id="data"></div>
+        </div>
+    </div>
+
+    <script>
+        async function analyzeWebsite() {
+            const url = document.getElementById('urlInput').value;
+            const maxPages = parseInt(document.getElementById('maxPages').value);
+            const status = document.getElementById('status');
+            const results = document.getElementById('results');
+            
+            if (!url) {
+                status.innerHTML = '<div class="error">Please enter a valid URL</div>';
+                return;
+            }
+            
+            status.innerHTML = '<div>🔄 Analyzing website structure...</div>';
+            results.style.display = 'none';
+            
+            try {
+                // Simulate analysis (in real implementation, this would call your Python backend)
+                const analysis = await simulateAnalysis(url, maxPages);
+                
+                status.innerHTML = '<div class="success">✅ Analysis complete!</div>';
+                results.style.display = 'block';
+                
+                displayResults(analysis);
+                
+            } catch (error) {
+                status.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+        
+        async function simulateAnalysis(url, maxPages) {
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Generate sample data
+            const pages = generateSamplePages(url, maxPages);
+            const links = generateSampleLinks(pages);
+            
+            return {
+                total_links: links.length,
+                unique_pages: pages.length,
+                avg_links_per_page: (links.length / pages.length).toFixed(1),
+                network_density: (Math.random() * 0.1).toFixed(4),
+                pages: pages,
+                links: links
+            };
+        }
+        
+        function generateSamplePages(baseUrl, count) {
+            const pages = [baseUrl];
+            const domain = new URL(baseUrl).hostname;
+            
+            const paths = ['/about', '/contact', '/blog', '/services', '/products', '/help', '/faq', '/news', '/events', '/team'];
+            
+            for (let i = 1; i < count && i < paths.length; i++) {
+                pages.push(`https://${domain}${paths[i]}`);
+            }
+            
+            return pages;
+        }
+        
+        function generateSampleLinks(pages) {
+            const links = [];
+            
+            pages.forEach((source, i) => {
+                const numLinks = Math.floor(Math.random() * 5) + 2;
+                for (let j = 0; j < numLinks; j++) {
+                    const targetIndex = Math.floor(Math.random() * pages.length);
+                    if (targetIndex !== i) {
+                        links.push({
+                            source: source,
+                            target: pages[targetIndex],
+                            text: `Link ${j + 1}`
+                        });
+                    }
+                }
+            });
+            
+            return links;
+        }
+        
+        function displayResults(analysis) {
+            // Display metrics
+            document.getElementById('metrics').innerHTML = `
+                <div class="metric">
+                    <h4>Total Links</h4>
+                    <div style="font-size: 24px; font-weight: bold;">${analysis.total_links}</div>
+                </div>
+                <div class="metric">
+                    <h4>Unique Pages</h4>
+                    <div style="font-size: 24px; font-weight: bold;">${analysis.unique_pages}</div>
+                </div>
+                <div class="metric">
+                    <h4>Avg Links/Page</h4>
+                    <div style="font-size: 24px; font-weight: bold;">${analysis.avg_links_per_page}</div>
+                </div>
+                <div class="metric">
+                    <h4>Network Density</h4>
+                    <div style="font-size: 24px; font-weight: bold;">${analysis.network_density}</div>
+                </div>
+            `;
+            
+            // Create network visualization
+            createNetworkGraph(analysis);
+            
+            // Display data table
+            displayDataTable(analysis);
+        }
+        
+        function createNetworkGraph(analysis) {
+            const nodes = analysis.pages.map((page, i) => ({
+                x: Math.cos(2 * Math.PI * i / analysis.pages.length),
+                y: Math.sin(2 * Math.PI * i / analysis.pages.length),
+                text: new URL(page).pathname || '/',
+                mode: 'markers+text',
+                marker: { size: 15, color: 'lightblue' },
+                textposition: 'middle center'
+            }));
+            
+            const edges = [];
+            analysis.links.forEach(link => {
+                const sourceIndex = analysis.pages.indexOf(link.source);
+                const targetIndex = analysis.pages.indexOf(link.target);
+                
+                if (sourceIndex !== -1 && targetIndex !== -1) {
+                    edges.push({
+                        x: [nodes[sourceIndex].x, nodes[targetIndex].x, null],
+                        y: [nodes[sourceIndex].y, nodes[targetIndex].y, null],
+                        mode: 'lines',
+                        line: { color: 'gray', width: 1 },
+                        hoverinfo: 'none'
+                    });
+                }
+            });
+            
+            const data = [...edges, {
+                x: nodes.map(n => n.x),
+                y: nodes.map(n => n.y),
+                text: nodes.map(n => n.text),
+                mode: 'markers+text',
+                marker: { size: 20, color: 'lightblue', line: { color: 'blue', width: 2 } },
+                textposition: 'middle center',
+                hovertemplate: '%{text}<extra></extra>'
+            }];
+            
+            const layout = {
+                title: '🕸️ Website Link Network',
+                showlegend: false,
+                xaxis: { visible: false },
+                yaxis: { visible: false },
+                margin: { t: 50, b: 20, l: 20, r: 20 }
+            };
+            
+            Plotly.newPlot('network', data, layout);
+        }
+        
+        function displayDataTable(analysis) {
+            let tableHTML = `
+                <h3>📋 Link Data</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                    <tr style="background: #f5f5f5;">
+                        <th style="border: 1px solid #ddd; padding: 8px;">Source</th>
+                        <th style="border: 1px solid #ddd; padding: 8px;">Target</th>
+                        <th style="border: 1px solid #ddd; padding: 8px;">Link Text</th>
+                    </tr>
+            `;
+            
+            analysis.links.slice(0, 20).forEach(link => {
+                tableHTML += `
+                    <tr>
+                        <td style="border: 1px solid #ddd; padding: 8px;">${new URL(link.source).pathname || '/'}</td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">${new URL(link.target).pathname || '/'}</td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">${link.text}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += '</table>';
+            if (analysis.links.length > 20) {
+                tableHTML += `<p><em>Showing first 20 of ${analysis.links.length} links</em></p>`;
+            }
+            
+            document.getElementById('data').innerHTML = tableHTML;
+        }
+    </script>
+</body>
+</html>

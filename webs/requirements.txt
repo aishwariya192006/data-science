@@ -1,0 +1,11 @@
+beautifulsoup4
+requests
+pandas
+networkx
+pyvis
+plotly
+matplotlib
+streamlit
+seaborn
+scipy
+numpy

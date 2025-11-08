@@ -1,0 +1,34 @@
+
+# Website Link Structure Analysis Report
+
+## Overview
+- **Website**: https://www.scrapingbee.com/blog/
+- **Total Links Analyzed**: 3580
+- **Unique Pages**: 30
+- **Unique Target Pages**: 289
+- **Average Links per Page**: 119.33
+
+## Network Metrics
+- **Network Density**: 0.0362
+- **Average Clustering Coefficient**: 0.4992
+
+## Top Pages by Incoming Links
+1. https://www.scrapingbee.com/ (147 links)
+2. https://www.scrapingbee.com/documentation/ (78 links)
+3. https://www.scrapingbee.com/blog/ (72 links)
+4. https://www.scrapingbee.com/blog/nocode-amazon/ (62 links)
+5. https://www.scrapingbee.com/pricing/ (58 links)
+
+## Top Pages by Outgoing Links
+1. https://www.scrapingbee.com/scrapers/chatgpt-scraper-api/ (179 links)
+2. https://www.scrapingbee.com/scrapers/google-play-scraper-api/ (179 links)
+3. https://www.scrapingbee.com/scrapers/google-news-scraper-api/ (179 links)
+4. https://www.scrapingbee.com/scrapers/costco-scraper-api/ (179 links)
+5. https://www.scrapingbee.com/scrapers/expedia-scraper-api/ (179 links)
+
+## Top Pages by PageRank
+1. https://www.scrapingbee.com/blog/ (Score: 0.0043)
+2. https://www.scrapingbee.com/ (Score: 0.0043)
+3. https://www.scrapingbee.com/pricing/ (Score: 0.0043)
+4. https://www.scrapingbee.com/documentation/ (Score: 0.0043)
+5. https://www.scrapingbee.com/blog/web-scraping-without-getting-blocked/ (Score: 0.0043)
